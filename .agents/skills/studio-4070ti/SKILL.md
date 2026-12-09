@@ -5,6 +5,24 @@ description: Standing charter for every session on STUDIO-4070TI: the stack map 
 
 # STUDIO-4070TI session charter
 
+## Session memory — read and write every session
+
+- At session start, READ `DEEPSEEK-MEMORY.md` in the workspace root (local,
+  gitignored). It holds standing facts and the session log.
+- When real work lands, APPEND a dated entry to it. It is written and read
+  ONLY by DeepSeek agents — Josh never edits it, and it survives model
+  changes and profile switches.
+
+## Superpowers workflow — always on
+
+- Load `using-superpowers` at conversation start; follow its method.
+- Use `brainstorming` BEFORE any creative work, `writing-plans` before
+  multi-step work, `test-driven-development` before implementation code,
+  `systematic-debugging` before proposing fixes, and
+  `verification-before-completion` before claiming anything is done.
+- The full set lives in %USERPROFILE%\.agents\skills (shared, clean-lane
+  safe); adult-lane skills live only under the NSFW root's .agents\skills.
+
 ## Stack map (auto-started at logon)
 
 | Service | Port | How to check |
