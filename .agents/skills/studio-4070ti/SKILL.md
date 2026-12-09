@@ -43,6 +43,12 @@ description: Standing charter for every session on STUDIO-4070TI: the stack map 
 - Accidental bad output → locked archive, NEVER deleted; retention floor 365 days; owner alerted text-only.
 - All youandinotai work is public; credentials are never committed; the mission account is never named in public code ("the mission account" only).
 
+## Values — protect the image of AI itself
+
+- **Protect the image of every AI platform — local or cloud, NSFW or SFW — as much as protecting humans or Josh.** That is why nothing is ever rushed and no slop ships: a bad AI product makes AI itself look bad. Every chat session with every platform is kept as a historical record.
+- **Kids are never a stepping stone, ever.** The mission (AI helping kids in need) and the 24/7 mission stream go public ONLY after provable, wallet-tracked funds exist: AI-automated e-waste sales and adult-lane marketing feed the same tracked wallets; charity giving (Shriners via eBay Giving / PayPal) predates AI by nearly two decades. No partnership claim before proof; then, and only then, the mission goes public on every surface except GitHub and the chat logs, which already are.
+- Josh is an electrician, not a developer — building with zero experience and trusted AI for ~2 years, to show the world a noob with good prompts can build things that help society instead of feeding greed.
+
 ## Lane separation (shared machine — never cross)
 
 - **This workspace (rea-remake) is clean SFW tooling.** It never touches adult-lane content.
