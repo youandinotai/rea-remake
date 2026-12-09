@@ -94,7 +94,7 @@ export function apply(ctx, config = {}) {
     parameters: { type: "object", properties: {} },
     output: { schema: OBJECT_SCHEMA, render: (_args, value) => [{ type: "text", text: JSON.stringify(value, null, 2) }] },
     async execute() {
-      const status = { reaApi: { up: false }, lmStudio: { up: false, models: [] } };
+      const status = { reaApi: { up: false }, lmStudio: { up: false, models: [] }, ollama: { up: false, models: [] } };
       try {
         const health = await fetch(`${apiUrl}/health`, { signal: AbortSignal.timeout(8000) }).then((r) => r.json());
         status.reaApi = { up: health?.ok === true, version: health?.version, uptimeSec: health?.uptimeSec };
@@ -107,6 +107,13 @@ export function apply(ctx, config = {}) {
         status.lmStudio.models = models?.data ?? [];
       } catch (error) {
         status.lmStudio.reason = String(error?.message ?? error);
+      }
+      try {
+        const tags = await fetch("http://127.0.0.1:11434/api/tags", { signal: AbortSignal.timeout(8000) }).then((r) => r.json());
+        status.ollama.up = true;
+        status.ollama.models = tags?.models ?? [];
+      } catch (error) {
+        status.ollama.reason = String(error?.message ?? error);
       }
       try {
         const loaded = await fetch(`${lmUrl}/api/v0/ps`, { signal: AbortSignal.timeout(8000) }).then((r) => r.json());
