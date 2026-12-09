@@ -3,3 +3,5 @@ logs/
 .agents/
 repos/
 *.log
+JOSH-PREFERENCES-BOX.md
+DEEPSEEK-MEMORY.md

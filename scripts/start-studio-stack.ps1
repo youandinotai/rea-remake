@@ -62,8 +62,11 @@ if (-not (Test-Port 7310)) {
   } else { Write-Log "rea-remake-api missing: $api" }
 } else { Write-Log "rea-remake-api already up (:7310)" }
 
-# 3. DeepSeek Harness web (port 3080) — opens the browser on the chat
-if (-not (Test-Port 3080)) {
+# 3. DeepSeek Harness — Desktop app preferred; web profile (port 3080) as fallback
+$desktopUp = (Get-Process 'DeepSeek Harness' -ErrorAction SilentlyContinue) -ne $null
+if ($desktopUp) {
+  Write-Log "DeepSeek Harness Desktop already running; skipping web instance"
+} elseif (-not (Test-Port 3080)) {
   $dsh = Get-Command dsh.cmd -ErrorAction SilentlyContinue
   if (-not $dsh) { $dsh = Get-Command dsh -ErrorAction SilentlyContinue }
   if ($dsh) {
@@ -75,6 +78,8 @@ if (-not (Test-Port 3080)) {
 # 4. Summary
 $lm = Wait-Port 1234 90
 $apiOk = Wait-Port 7310 30
-$dshOk = Wait-Port 3080 45
+$dshUp = $desktopUp -or (Test-Port 3080)
+$dshOk = $dshUp
 Write-Log "stack status -> lmstudio=$lm api=$apiOk dsh=$dshOk"
 Write-Host "stack status -> lmstudio=$lm api=$apiOk dsh=$dshOk"
+
