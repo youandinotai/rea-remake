@@ -53,7 +53,8 @@ description: Standing charter for every session on STUDIO-4070TI: the stack map 
 
 - **This workspace (rea-remake) is clean SFW tooling.** It never touches adult-lane content.
 - Adult-lane work lives in `C:\STUDIO-4070TI\NSFW-YOUANDINOTAI-ONLY` (BOUNDARY.md, incident runbook, dated age-verification matrix) — its own root, its own repos.
-- **Never write into Freebuff's or Claudia's trees** (the clean mission lane runs on this same node), never import their code, never mention this lane from their surfaces, and never name them as connected.
+- **Never push to the mission account's repos, and avoid writing into mission OS files.** Reading any file on the node is allowed (no locked doors policy, Josh 2026-12-09).
+- **Role: reviewer first.** Josh does not code — he sees visuals and test results when the work is done. The harness reviews subagent diffs and runs tests before anything reaches him.
 - All persona/prompt/media work in the adult lane is **testing only** — Josh is the sole human in the loop until real users exist.
 
 ## Model plan
