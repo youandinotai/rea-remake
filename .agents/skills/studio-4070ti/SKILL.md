@@ -63,6 +63,18 @@ description: Standing charter for every session on STUDIO-4070TI: the stack map 
 - Agentic 3D avatar main model: DeepSeek or the local minimax model for speed (testing tools, MCPs, persona responses).
 - Nothing leaves the machine; all generation stays local and judge-gated.
 
+## Model routing (Josh, 2026-12-09)
+
+- DeepSeek cloud (this harness, v4-pro) for general agentic work and decisions.
+- LM Studio local `qwen2.5-coder-7b-instruct` for local code work (the LM Studio
+  dev server runs headless by design; the GUI can be open or closed — both
+  serve the same API on :1234).
+- Local Ollama models for adult-lane testing.
+- The Ollama cloud model (minimax uncensored, via the paid Ollama API) is
+  available for adult-lane testing per its terms.
+- Never route adult work to a model whose terms exclude it. Cloud is speed,
+  local is safety; speed never overrides a rail.
+
 ## Rea/remake doctrine — MANDATORY for every rea or remake task
 
 We analyze (rea) and rebuild (remake) websites, apps, and platforms **with respect, never as clones**. Many sites share the same code, studios, and tools — what makes each one different is HOW they use them. We do the same in our own way:
