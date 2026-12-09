@@ -41,7 +41,13 @@ Ports: LM Studio `1234` · rea API `7310` · DSH chat `3080`.
 
 ## Autostart
 
-Windows Task Scheduler task **`Studio4070ti-StartStack`** (logon, 45 s delay) runs `scripts\start-studio-stack.ps1`, which starts LM Studio dev server, the rea API, and `dsh web` — the browser opens on the DSH chat at <http://127.0.0.1:3080> and restores the last session (this chat).
+Windows launches the whole stack at every logon through the **HKCU Run key `Studio4070tiStartStack`** (45 s delay), which runs `scripts\start-studio-stack.ps1`: LM Studio dev server (`:1234`, warms `qwen2.5-coder-7b-instruct`), the rea API (`:7310`), and `dsh web` (`:3080`) — the browser opens on the DSH chat and restores the last session (this chat). The script is idempotent; logs land in `logs\start-studio-stack.log`.
+
+For a Task Scheduler task instead (needs one elevated shell):
+
+```powershell
+schtasks /Create /TN "Studio4070ti-StartStack" /SC ONLOGON /DELAY 0000:45 /F /TR "powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File \"C:\STUDIO-4070TI\rea-remake-cli-api-ANYTHING-repos-mcps\scripts\start-studio-stack.ps1\""
+```
 
 ## License
 

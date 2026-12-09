@@ -2,9 +2,15 @@
 #   LM Studio dev server  :1234
 #   rea-remake API        :7310
 #   DeepSeek Harness web  :3080  (opens the browser on the chat; last session restores)
-# Run at logon via the scheduled task "Studio4070ti-StartStack".
+# Run at logon via the HKCU Run key "Studio4070tiStartStack".
+# Task Scheduler equivalent (needs an elevated shell once):
+#   schtasks /Create /TN "Studio4070ti-StartStack" /TR "<this command>" /SC ONLOGON /DELAY 0000:45 /F
+
+param([int]$DelaySeconds = 0)
 
 $ErrorActionPreference = "Continue"
+if ($DelaySeconds -gt 0) { Start-Sleep -Seconds $DelaySeconds }
+
 $root = Split-Path -Parent $PSScriptRoot
 $logs = Join-Path $root "logs"
 New-Item -ItemType Directory -Force -Path $logs | Out-Null
@@ -38,6 +44,14 @@ if (-not (Test-Port 1234)) {
     Write-Log "LM Studio CLI not found; skipping"
   }
 } else { Write-Log "LM Studio dev server already up (:1234)" }
+
+# 1b. Warm the default chat model (detached; no-op when already loaded)
+$lmsPath = "$env:USERPROFILE\.lmstudio\bin\lms.exe"
+if (-not (Test-Path $lmsPath)) { $lmsPath = "$env:LOCALAPPDATA\Programs\LM Studio\resources\app\.webpack\lms.exe" }
+if (Test-Path $lmsPath) {
+  Start-Process -FilePath $lmsPath -ArgumentList "load", "qwen2.5-coder-7b-instruct" -RedirectStandardOutput (Join-Path $logs "lms-load.out.log") -RedirectStandardError (Join-Path $logs "lms-load.err.log") -WindowStyle Hidden
+  Write-Log "warming qwen2.5-coder-7b-instruct (detached)"
+}
 
 # 2. rea-remake API (port 7310)
 if (-not (Test-Port 7310)) {
