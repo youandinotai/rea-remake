@@ -1,0 +1,12 @@
+{
+  "name": "rea-remake-workspace",
+  "version": "0.1.0",
+  "description": "Umbrella workspace for the rea-remake stack: repos, DSH skills/MCP/plugin bundles, and startup scripts.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "install:all": "pwsh -File scripts/install-all.ps1",
+    "start:stack": "pwsh -File scripts/start-studio-stack.ps1"
+  }
+}

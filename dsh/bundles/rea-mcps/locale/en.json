@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Rea MCPs",
+    "description": "Connects the rea-remake MCP servers: mcp__rea__* tools over stdio and mcp__rea_api__* tools over the local rea API's streamable-HTTP /mcp endpoint.",
+    "detail": "docs/DETAIL.md"
+  }
+}

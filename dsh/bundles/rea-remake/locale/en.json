@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Rea remake",
+    "description": "Adds rea_analyze, rea_api_health, and rea_stack_status tools that drive the local rea-remake API (127.0.0.1:7310) and report the LM Studio dev server status.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,98 @@
+// @local/rea-remake — Host plugin: tools that drive the local rea-remake API
+// and report the STUDIO-4070TI stack status (rea API + LM Studio dev server).
+
+import { defineTool } from "@deepseek-ai/dsh-tools";
+
+export const name = "rea-remake";
+export const inject = ["tools"];
+
+export function apply(ctx, config = {}) {
+  const apiUrl = String(config.apiUrl ?? "http://127.0.0.1:7310").replace(/\/+$/, "");
+  const lmUrl = String(config.lmStudioUrl ?? "http://127.0.0.1:1234").replace(/\/+$/, "");
+
+  async function callApi(path, body, timeoutMs = 120000) {
+    const response = await fetch(`${apiUrl}${path}`, {
+      method: body === undefined ? "GET" : "POST",
+      headers: body === undefined ? undefined : { "content-type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    const json = await response.json().catch(() => null);
+    if (!response.ok) {
+      const message = json?.error?.message ?? JSON.stringify(json) ?? `status ${response.status}`;
+      throw new Error(`rea api ${response.status}: ${message}`);
+    }
+    return json;
+  }
+
+  function summarizeReport(report) {
+    const sev = report?.secrets?.bySeverity ?? {};
+    return `rea_analyze: ${report?.detected?.label ?? "unknown"} (${report?.size ?? "?"} bytes), ` +
+      `strings ${report?.strings?.total ?? 0}, entropy ${report?.entropy?.whole?.toFixed?.(2) ?? report?.entropy?.whole ?? "?"}, ` +
+      `secrets ${report?.secrets?.totalFindings ?? 0} ` +
+      `(critical ${sev.critical ?? 0}, high ${sev.high ?? 0}, medium ${sev.medium ?? 0}, info ${sev.info ?? 0}).`;
+  }
+
+  ctx.tools.register(defineTool({
+    name: "rea_analyze",
+    description:
+      "Analyze one file with the rea-remake engine through the local rea API (127.0.0.1:7310): " +
+      "file type detection, string extraction, entropy profile, secret/credential scan, and PE/ELF headers. " +
+      "Returns the full structured JSON report. Prefer this over the MCP twin when the API dev server is running.",
+    parameters: {
+      target: { type: "string", required: true, description: "Absolute path of the file to analyze." },
+      maxFindings: { type: "integer", description: "Maximum secret findings to return (default 300)." },
+    },
+    output: {
+      schema: { type: "object", additionalProperties: true },
+      render: (_args, value) => [{ type: "text", text: summarizeReport(value) }],
+    },
+    async execute(args) {
+      const body = { target: args.target };
+      if (Number.isInteger(args.maxFindings)) body.maxFindings = args.maxFindings;
+      return await callApi("/analyze", body);
+    },
+  }));
+
+  ctx.tools.register(defineTool({
+    name: "rea_api_health",
+    description: "Check the local rea API dev server health endpoint (127.0.0.1:7310). Returns ok, version, and uptime.",
+    parameters: {},
+    output: { schema: { type: "object", additionalProperties: true }, render: (_args, value) => [{ type: "text", text: `rea api: ${value?.ok ? "ok" : "unhealthy"} (${JSON.stringify(value)})` }] },
+    async execute() {
+      return await callApi("/health", undefined, 10000);
+    },
+  }));
+
+  ctx.tools.register(defineTool({
+    name: "rea_stack_status",
+    description:
+      "Report the STUDIO-4070TI stack status: rea API health, LM Studio dev server models (127.0.0.1:1234), " +
+      "and which chat model is currently loaded.",
+    parameters: {},
+    output: { schema: { type: "object", additionalProperties: true }, render: (_args, value) => [{ type: "text", text: JSON.stringify(value, null, 2) }] },
+    async execute() {
+      const status = { reaApi: { up: false }, lmStudio: { up: false, models: [] } };
+      try {
+        const health = await fetch(`${apiUrl}/health`, { signal: AbortSignal.timeout(8000) }).then((r) => r.json());
+        status.reaApi = { up: health?.ok === true, version: health?.version, uptimeSec: health?.uptimeSec };
+      } catch (error) {
+        status.reaApi.reason = String(error?.message ?? error);
+      }
+      try {
+        const models = await fetch(`${lmUrl}/v1/models`, { signal: AbortSignal.timeout(8000) }).then((r) => r.json());
+        status.lmStudio.up = true;
+        status.lmStudio.models = models?.data ?? [];
+      } catch (error) {
+        status.lmStudio.reason = String(error?.message ?? error);
+      }
+      try {
+        const loaded = await fetch(`${lmUrl}/api/v0/ps`, { signal: AbortSignal.timeout(8000) }).then((r) => r.json());
+        status.lmStudio.loaded = loaded;
+      } catch {
+        // loaded-model list is optional
+      }
+      return status;
+    },
+  }));
+}

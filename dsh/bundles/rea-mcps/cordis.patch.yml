@@ -1,0 +1,19 @@
+- insert:
+    - id: rea-mcp-stdio
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: rea
+        transport: stdio
+        command: node
+        args:
+          - C:\STUDIO-4070TI\rea-remake-cli-api-ANYTHING-repos-mcps\repos\rea-remake-mcps\servers\rea-mcp\index.js
+        env: {}
+        cwd: C:\STUDIO-4070TI\rea-remake-cli-api-ANYTHING-repos-mcps\repos\rea-remake-mcps
+        failOnStartupError: false
+    - id: rea-api-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: rea-api
+        transport: streamable-http
+        url: http://127.0.0.1:7310/mcp
+        failOnStartupError: false
