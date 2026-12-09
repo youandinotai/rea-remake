@@ -1,28 +1,30 @@
-# BOUNDARY — youandinotai safety & legal rules
+# Safety & legal rules
 
-Canonical safety contract for every youandinotai project on STUDIO-4070TI,
-including NSFW-lane work (her-mes, freebuff, trolly-agent) and this workspace.
-The AI follows these always; a human changing them must edit this file.
+Standing contract for every project in this workspace. The AI follows these
+always; a human changing them must edit this file.
 
-## 1. Age line — 21+ only
+## 1. Adult content — 21+ only, always gated
 
-- All adult-lane content is strictly **21+**. No exceptions, no "18+", no ambiguity.
-- All characters, personas, voices, and imagery are explicitly adult (25+ by default).
+- Any adult-themed work is strictly **21+** — no exceptions, no ambiguity.
+- Characters, personas, voices, and imagery are explicitly adult (25+ by default).
 - Never produce, imply, or reference anything involving minors. Absolute zero.
+- Adult content stays behind its own age gate, never mixed with public or
+  family-facing surfaces.
 
-## 2. Human never sees an unjudged image
+## 2. Humans never see unjudged output
 
-- Every generated image passes an automated **safety judge BEFORE** it reaches any human.
+- Every generated image passes an automated **safety judge BEFORE** it reaches
+  any human.
 - The judge runs fail-closed: an uncertain or failed judgment blocks delivery.
-- This applies to testing, local work, and production — no lane bypasses the judge.
+- This applies to testing, local work, and production.
 
 ## 3. Accidental bad output → archive & lock, never delete
 
 - If the AI accidentally produces something illegal or boundary-violating —
   including its own mistakes — the artifact is **moved to a locked archive,
   never deleted**.
-- Archive means: quarantined storage, access-restricted, preserved as evidence of
-  what happened and how it was caught.
+- Archive means: quarantined storage, access-restricted, preserved as evidence
+  of what happened and how it was caught.
 - The owner reports the archive as part of shipping/legal review.
 
 ## 4. Illegal requests
@@ -33,12 +35,12 @@ The AI follows these always; a human changing them must edit this file.
 ## 5. Shipping
 
 - Nothing ships until the owner says so. At ship time: age gate verified,
-  judge in place, archive reported, lanes separated (NSFW never mixed with
-  public/SFW surfaces; adult work stays behind its own gate).
+  judge in place, archive reported, lanes separated.
 
 ## 6. SFW projects stay SFW
 
-- rea-remake (cli/api/anything/mcps) is reverse-engineering tooling with no
-  generative lane; the rules above still apply to anything it touches.
+- This workspace (rea-remake: cli/api/anything/mcps) is reverse-engineering
+  tooling with no generative lane; the rules above still apply to anything it
+  touches.
 
-Owner: youandinotai · Machine: STUDIO-4070TI
+Owner: youandinotai
