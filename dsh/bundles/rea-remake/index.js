@@ -4,11 +4,24 @@
 // needs to resolve packages from the DSH installation.
 
 export const name = "rea-remake";
-export const inject = ["tools"];
+export const inject = ["tools", "systemPrompt"];
 
 const OBJECT_SCHEMA = { type: "object", additionalProperties: true };
 
 export function apply(ctx, config = {}) {
+  // Always-on session charter: stack map + the mandatory remake doctrine.
+  ctx.systemPrompt.section({
+    name: "studio-4070ti-charter",
+    order: 800,
+    text:
+      "STUDIO-4070TI charter (always in force): LM Studio dev server :1234, rea API :7310, this chat :3080; " +
+      "startup via scripts\\start-studio-stack.ps1 at logon. All youandinotai repos are public; history is never " +
+      "rewritten; credentials are never committed; the mission account is never named in public code. " +
+      "Rea/remake doctrine — MANDATORY for any rea or remake work: pass the make-it-yours test board at 100%, " +
+      "change EVERY image's colors 100% from the original, always change the header and footer, and add at least " +
+      "5 new features beyond the original. Respect the original platforms — same tools, our own expression, " +
+      "never a clone. Superseded builds are archived, never deleted. See the studio-4070ti skill for the full charter.",
+  });
   const apiUrl = String(config.apiUrl ?? "http://127.0.0.1:7310").replace(/\/+$/, "");
   const lmUrl = String(config.lmStudioUrl ?? "http://127.0.0.1:1234").replace(/\/+$/, "");
 
