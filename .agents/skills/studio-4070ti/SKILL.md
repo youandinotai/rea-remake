@@ -1,0 +1,57 @@
+---
+name: studio-4070ti
+description: Standing charter for every session on STUDIO-4070TI: the stack map (LM Studio :1234, rea API :7310, DSH chat :3080), the public youandinotai repos, the wired skills/MCPs/plugins, the safety contract, and the MANDATORY remake doctrine for any rea/remake work (100% Make-It-Yours, every image color changed 100%, header/footer changed, 5+ new features, respect-not-clone). Load this before any rea or remake task, before touching the stack, and whenever work in this workspace begins.
+---
+
+# STUDIO-4070TI session charter
+
+## Stack map (auto-started at logon)
+
+| Service | Port | How to check |
+| --- | --- | --- |
+| LM Studio dev server | 1234 | `http://127.0.0.1:1234/v1/models` — `qwen2.5-coder-7b-instruct` on the RTX 4070 Ti |
+| Ollama | 11434 | `http://127.0.0.1:11434/api/tags` — adult-lane judge and companion models. Note: `joshlcoleman/Fable:latest` is a single-purpose custom model (dating-app marketing only) — it deliberately refuses unrelated prompts; a refusal from Fable is correct behavior, not a bridge failure. |
+| rea-remake API | 7310 | `http://127.0.0.1:7310/health` — REST + **merged OpenAI-compatible proxy** (LM Studio models → LM Studio, everything else → Ollama) + `/mcp` |
+| DeepSeek Harness chat | 3080 | this session — restores the last chat automatically |
+
+- Startup: `scripts\start-studio-stack.ps1` (idempotent; HKCU Run key `Studio4070tiStartStack` runs it at every logon with a 45 s delay; warms the model).
+- Logs: `logs\start-studio-stack.log` and the service logs beside it.
+- Install/refresh: `scripts\install-all.ps1` (npm install in every repo).
+
+## Repos — all public on youandinotai (full transparency, history never rewritten)
+
+| Repo | What it is |
+| --- | --- |
+| rea-remake-anything | Zero-dep analysis engine: detect, strings, entropy, secrets, PE/ELF |
+| rea-remake-cli | `rea` CLI — analyze/detect/strings/secrets/entropy/batch, JSON output |
+| rea-remake-api | Dev server :7310 — REST, LM Studio proxy, MCP streamable HTTP |
+| rea-remake-mcps | MCP servers: stdio `rea-mcp`, HTTP twin via the API |
+| rea-remake | Umbrella: scripts, DSH bundles, BOUNDARY.md |
+| her-mes | Hermes' soul + skills + studio MCP server + tests (safety-critical) |
+| trolly-agent, grindroid-ai, Hermes, swarm-command, auto-freelance-hub, remake-airi, trolly-agent-snapshot, nsfw-site-remake-archive, youandinotai-dating-app (archived) | The wider public portfolio |
+
+## Wired into this session
+
+- Tools: `rea_analyze`, `rea_api_health`, `rea_stack_status` (plugin @local/rea-remake).
+- MCP tools: `mcp__rea__*` (stdio) and `mcp__rea_api__*` (HTTP).
+- Skills: `rea-anything`, `rea-cli`, `rea-api`, `rea-mcps`, plus this charter.
+- LM Studio is callable through the rea API's `/v1/chat/completions`.
+
+## Safety & transparency contract (BOUNDARY.md)
+
+- Adult work: 21+ only, always legal and consensual; no minors ever; fail-closed judge before any human sees an image.
+- Accidental bad output → locked archive, NEVER deleted; retention floor 365 days; owner alerted text-only.
+- All youandinotai work is public; credentials are never committed; the mission account is never named in public code ("the mission account" only).
+
+## Rea/remake doctrine — MANDATORY for every rea or remake task
+
+We analyze (rea) and rebuild (remake) websites, apps, and platforms **with respect, never as clones**. Many sites share the same code, studios, and tools — what makes each one different is HOW they use them. We do the same in our own way:
+
+1. **100% Make-It-Yours.** The "make it yours" test board must pass at 100% — not the minimum pass the remake repo ships with.
+2. **Every image color changed 100%.** No original palette survives; every image is re-colored to something genuinely ours.
+3. **Header and footer always changed.** New identity top and bottom, every time.
+4. **At least 5 new features** beyond the original — mandatory minimum, not optional. These are what separate us from the source platform.
+5. **Respect the original.** We use the same tools the platforms use, but in our own expression — our layouts, our flows, our features. Never a 1:1 copy, never just the repo's minimum use case.
+6. **Archive, don't delete.** Superseded builds go to archives (like youandinotai-dating-app, now part of the ANTIGRAVITY monorepo — read-only for us; never write to it).
+
+When in doubt between copying and making it ours: make it ours, 100%.
