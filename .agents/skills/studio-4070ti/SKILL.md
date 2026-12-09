@@ -43,6 +43,19 @@ description: Standing charter for every session on STUDIO-4070TI: the stack map 
 - Accidental bad output → locked archive, NEVER deleted; retention floor 365 days; owner alerted text-only.
 - All youandinotai work is public; credentials are never committed; the mission account is never named in public code ("the mission account" only).
 
+## Lane separation (shared machine — never cross)
+
+- **This workspace (rea-remake) is clean SFW tooling.** It never touches adult-lane content.
+- Adult-lane work lives in `C:\STUDIO-4070TI\NSFW-YOUANDINOTAI-ONLY` (BOUNDARY.md, incident runbook, dated age-verification matrix) — its own root, its own repos.
+- **Never write into Freebuff's or Claudia's trees** (the clean mission lane runs on this same node), never import their code, never mention this lane from their surfaces, and never name them as connected.
+- All persona/prompt/media work in the adult lane is **testing only** — Josh is the sole human in the loop until real users exist.
+
+## Model plan
+
+- Custom **small local models** per app use case: lorebook-style chat only (e.g., `joshlcoleman/Fable:latest` — dating-app marketing only; refusals of unrelated prompts are correct behavior).
+- Agentic 3D avatar main model: DeepSeek or the local minimax model for speed (testing tools, MCPs, persona responses).
+- Nothing leaves the machine; all generation stays local and judge-gated.
+
 ## Rea/remake doctrine — MANDATORY for every rea or remake task
 
 We analyze (rea) and rebuild (remake) websites, apps, and platforms **with respect, never as clones**. Many sites share the same code, studios, and tools — what makes each one different is HOW they use them. We do the same in our own way:
